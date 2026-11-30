@@ -32,7 +32,7 @@
 | 后端框架 | Spring Boot 4.2.0 |
 | AI 框架 | Spring AI |
 | 大语言模型 | DeepSeek API |
-| ORM | MyBatis-Plus（计划接入） |
+| ORM | MyBatis-Plus 3.5.18.1（已接入，唯一 ORM） |
 | 数据库 | MySQL 8.0.12 |
 | 缓存 | Redis（按需接入） |
 | 前端框架 | Vue 3 + TypeScript + Vite |
@@ -52,23 +52,22 @@
 ```text
 TripMate/
 ├── CLAUDE.md
-├── docs/                         # 项目文档
-├── frontend/                     # Vue 3 前端工程
-└── backend/
-    └── tripmate-backend/         # Spring Boot 后端工程
-        ├── pom.xml
-        └── src/
-            ├── main/
-            │   ├── java/com/tripmate/
-            │   └── resources/
-            └── test/
+├── backend/                      # 已存在 — Spring Boot 后端工程
+│       ├── pom.xml
+│       └── src/
+│           ├── main/
+│           │   ├── java/com/tripmate/
+│           │   └── resources/
+│           └── test/
+├── docs/                         # 规划中 — 项目文档
+└── frontend/                     # 规划中 — Vue 3 前端工程
 ```
 
 以上为整体规划。新增目录和文件前，应先检查实际工程结构，不要为了匹配示例而擅自移动已有文件。
 
-### 3.2 后端业务模块
+### 3.2 后端业务模块（目标规划）
 
-后端采用模块化单体架构，各模块位于 `com.tripmate` 包下。
+后端采用模块化单体架构，各模块位于 `com.tripmate` 包下。以下为目标模块划分，并非全部已实现。
 
 | 模块 | 核心职责 |
 |---|---|
@@ -80,7 +79,9 @@ TripMate/
 | map | 地图服务适配、地理编码、景点数据和路线查询 |
 | footprint | 城市打卡、省份点亮和旅行足迹记录 |
 
-### 3.3 关键组件职责
+### 3.3 关键组件职责（目标规划）
+
+以下为计划中的核心组件，均尚未实现。
 
 **PlanningService**
 - 管理旅行规划的业务流程。
@@ -167,7 +168,7 @@ TripMate/
 
 ### 4.4 接口与异常处理
 
-- 接口路径统一使用 `/api` 前缀。
+- 接口路径统一使用 /api 前缀。
 - 请求参数应进行必要的校验。
 - 接口响应格式应保持统一。
 - 使用明确的业务异常表达可预期的业务错误。
@@ -205,7 +206,7 @@ TripMate/
 2. 每项修改的目的。
 3. 核心实现逻辑。
 4. 执行了哪些测试。
-5. 测试结果及尚未解决的问题。
+5. 测试结果及是否有尚未解决的问题。
 
 不得声称执行过实际未运行的测试。
 
@@ -223,5 +224,109 @@ TripMate/
 - 每次提交应围绕一个清晰的功能或修改目标。
 - Commit Message 应简洁明确。
 - 不提交编译产物、日志、临时文件和本地敏感配置。
-- 不擅自执行 `git reset --hard`、强制推送或其他可能造成数据丢失的操作。
+- 不擅自执行 git reset --hard、强制推送或其他可能造成数据丢失的操作。
 - 修改前注意检查工作区状态，避免覆盖用户未提交的修改。
+
+## 7. 当前项目开发状态
+
+### 7.1 已完成
+
+- Spring Boot 后端基础工程创建（Spring Boot 4.2.0 + Java 21）。
+- Maven 环境配置，项目可正常编译启动。
+- 基础健康检查接口 /api/health。
+- MySQL 数据库 	ripmate 创建及数据源配置。
+- MyBatis-Plus 3.5.18.1 集成（已移除冗余的 Spring Data JPA 依赖）。
+- 项目基础协作规范 CLAUDE.md。
+
+**当前已实现的类（按实际源码）：**
+
+| 类 | 路径 | 说明 |
+|---|---|---|
+| TripmateBackendApplication | com.tripmate | Spring Boot 启动类 |
+| HealthController | com.tripmate.common.controller | 健康检查接口 |
+| TripmateBackendApplicationTests | com.tripmate | 启动测试类 |
+
+### 7.2 尚未完成
+
+- Vue 3 前端工程。
+- 用户注册、登录及权限认证。
+- MyBatis-Plus Mapper / Service 基础骨架及核心业务数据表创建。
+- Spring AI 集成。
+- DeepSeek API 集成。
+- MCP Client 和 MCP Server 接入。
+- 地图服务与天气服务接入。
+- Redis 集成。
+- 旅行规划、足迹地图等业务功能。
+
+以上状态应随着实际开发进度更新，不得将计划中的功能描述为已经实现。
+
+## 8. 项目运行方式
+
+### 8.1 后端启动
+
+进入后端工程目录：
+
+```bash
+cd backend
+```
+
+使用 Maven 编译：
+
+```bash
+mvn clean compile
+```
+
+启动 Spring Boot：
+
+```bash
+mvn spring-boot:run
+```
+
+### 8.2 健康检查
+
+后端默认端口为 8080。
+
+访问：
+
+```text
+http://localhost:8080/api/health
+```
+
+预期返回：
+
+```text
+TripMate backend is running!
+```
+
+### 8.3 数据库
+
+- 数据库名称：	ripmate
+- 数据库类型：MySQL 8.0.12
+- 本地地址：localhost:3306
+- 字符集：utf8mb4
+
+数据库账号和密码从本地配置或环境变量读取，不得写入公开文档。
+
+## 9. 安全与配置管理
+
+1. 数据库密码、DeepSeek API Key、地图服务密钥等敏感信息必须通过环境变量或本地私有配置管理。
+2. 不得将真实密钥写入 Git 跟踪的配置文件。
+3. 不得在日志中输出完整密钥、密码或其他敏感信息。
+4. 新增外部服务时，应提供不包含真实密钥的配置示例。
+5. 修改 .gitignore 时，应确保本地敏感配置不会被提交。
+6. 不得擅自执行删除数据库、清空数据、批量更新等高风险操作。
+7. 涉及真实数据的操作必须先说明影响范围并获得用户确认。
+
+## 10. 开发决策原则
+
+当实现方式存在多种选择时，优先考虑：
+
+1. 是否符合当前产品需求。
+2. 是否符合现有项目架构。
+3. 是否容易理解、测试和维护。
+4. 是否避免不必要的技术复杂度。
+5. 是否有利于后续扩展。
+
+不要为了展示技术栈而引入不必要的技术。
+
+项目的首要目标是完成一个功能完整、架构合理、可以实际运行的 AI 旅行规划应用。
