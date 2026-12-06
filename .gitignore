@@ -1,0 +1,87 @@
+﻿# ===== Java / Maven =====
+**/target/
+**/out/
+**/build/
+*.class
+*.jar
+*.war
+*.nar
+*.ear
+
+# Maven Wrapper JAR (binary, regenerable)
+**/.mvn/wrapper/maven-wrapper.jar
+
+# ===== Spring Boot =====
+**/spring-boot-run/
+
+# ===== IDEA / JetBrains =====
+.idea/
+*.iml
+*.ipr
+*.iws
+*.jps
+
+# ===== VS Code =====
+.vscode/
+
+# ===== Eclipse / STS =====
+.classpath
+.project
+.settings/
+.factorypath
+.apt_generated
+.springBeans
+.sts4-cache
+
+# ===== NetBeans =====
+/nbproject/private/
+/nbbuild/
+/nbdist/
+
+# ===== Logs =====
+*.log
+logs/
+
+# ===== Environment and Secrets =====
+.env
+.env.*
+!.env.example
+**/application-local.yml
+**/application-local.yaml
+**/application-local.properties
+**/application-secret.yml
+**/application-secret.yaml
+**/application-secret.properties
+
+# ===== Database =====
+*.db
+*.sqlite
+*.sqlite3
+
+# ===== OS =====
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# ===== Node.js / Frontend =====
+node_modules/
+dist/
+.next/
+.nuxt/
+.parcel-cache/
+.cache/
+*.tsbuildinfo
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# ===== Temporary Files =====
+*.tmp
+*.bak
+*.swp
+*.swo
+*~
+.history/
