@@ -234,23 +234,35 @@ TripMate/
 - Spring Boot 后端基础工程创建（Spring Boot 4.2.0 + Java 21）。
 - Maven 环境配置，项目可正常编译启动。
 - 基础健康检查接口 /api/health。
-- MySQL 数据库 	ripmate 创建及数据源配置。
+- MySQL 数据库 tripmate 创建及数据源配置（密码已外置到 application-local.yaml）。
 - MyBatis-Plus 3.5.18.1 集成（已移除冗余的 Spring Data JPA 依赖）。
-- 项目基础协作规范 CLAUDE.md。
+- 统一响应封装 Result、业务异常 BusinessException / ErrorCode、全局异常处理 GlobalExceptionHandler。
+- 用户注册与登录接口 /api/auth/register、/api/auth/login（参数校验 + BCrypt 加密）。
+- JWT 令牌签发、解析与有效性校验（JwtService）。
+- Spring Security 无状态鉴权链：JwtAuthenticationFilter 解析 Bearer 令牌，公开接口放行，未认证请求统一返回 401。
+- 8 个实体与对应 Mapper：User、TravelPlan、ItineraryVersion、ItineraryDay、ItineraryAttraction、Attraction、PlanningSession、PlanningRevision。
+- 单元测试：注册、登录、JWT 校验、Security 过滤器链、UserMapper CRUD。
+- 数据库账号口令已从 application.yaml 移除，仅保留在 application-local.yaml；默认激活 local profile。
+- 项目基础协作规范 CLAUDE.md、运行说明 DEVELOPMENT.md。
 
-**当前已实现的类（按实际源码）：**
+**当前代码结构（按实际源码）：**
 
-| 类 | 路径 | 说明 |
-|---|---|---|
-| TripmateBackendApplication | com.tripmate | Spring Boot 启动类 |
-| HealthController | com.tripmate.common.controller | 健康检查接口 |
-| TripmateBackendApplicationTests | com.tripmate | 启动测试类 |
+| 包 / 模块 | 实际内容 |
+|---|---|
+| com.tripmate | 启动类 TripmateBackendApplication |
+| com.tripmate.common | Result 统一响应、BusinessException、ErrorCode、GlobalExceptionHandler、HealthController |
+| com.tripmate.auth | JwtService |
+| com.tripmate.config | JwtProperties、PasswordConfig |
+| com.tripmate.user | AuthController、UserService / UserServiceImpl、注册与登录 DTO |
+| com.tripmate.entity | 8 个数据库实体 |
+| com.tripmate.mapper | 8 个 MyBatis-Plus Mapper |
 
 ### 7.2 尚未完成
 
+- 数据库建表脚本 DDL（schema.sql）尚未纳入版本库，表结构目前只存在于本地数据库中。
+- 测试仍直接连接本地数据库，尚未接入独立测试库或内存库。
 - Vue 3 前端工程。
-- 用户注册、登录及权限认证。
-- MyBatis-Plus Mapper / Service 基础骨架及核心业务数据表创建。
+- 核心业务 Service（规划会话、草稿、版本管理、行程校验）尚未实现。
 - Spring AI 集成。
 - DeepSeek API 集成。
 - MCP Client 和 MCP Server 接入。
@@ -300,12 +312,17 @@ TripMate backend is running!
 
 ### 8.3 数据库
 
-- 数据库名称：	ripmate
+- 数据库名称：tripmate
 - 数据库类型：MySQL 8.0.12
 - 本地地址：localhost:3306
 - 字符集：utf8mb4
 
 数据库账号和密码从本地配置或环境变量读取，不得写入公开文档。
+
+- 通用配置位于 `application.yaml`，其中不包含任何明文口令。
+- 本地口令放在 `application-local.yaml`（已被 .gitignore 忽略），模板见 `application-local.example.yaml`。
+- 也可通过环境变量 `DB_URL`、`DB_USERNAME`、`DB_PASSWORD`、`JWT_SECRET` 覆盖。
+- 默认激活的 profile 为 `local`，可通过 `SPRING_PROFILES_ACTIVE` 切换。
 
 ## 9. 安全与配置管理
 
