@@ -243,6 +243,7 @@ TripMate/
 - 8 个实体与对应 Mapper：User、TravelPlan、ItineraryVersion、ItineraryDay、ItineraryAttraction、Attraction、PlanningSession、PlanningRevision。
 - 单元测试：注册、登录、JWT 校验、Security 过滤器链、UserMapper CRUD。
 - 数据库账号口令已从 application.yaml 移除，仅保留在 application-local.yaml；默认激活 local profile。
+- 数据库建表脚本 schema.sql 已入库，单元测试使用 H2 内存库隔离。
 - 项目基础协作规范 CLAUDE.md、运行说明 DEVELOPMENT.md。
 
 **当前代码结构（按实际源码）：**
@@ -251,16 +252,14 @@ TripMate/
 |---|---|
 | com.tripmate | 启动类 TripmateBackendApplication |
 | com.tripmate.common | Result 统一响应、BusinessException、ErrorCode、GlobalExceptionHandler、HealthController |
-| com.tripmate.auth | JwtService |
-| com.tripmate.config | JwtProperties、PasswordConfig |
+| com.tripmate.auth | JwtService、JwtAuthenticationFilter |
+| com.tripmate.config | SecurityConfig、JwtProperties、PasswordConfig |
 | com.tripmate.user | AuthController、UserService / UserServiceImpl、注册与登录 DTO |
 | com.tripmate.entity | 8 个数据库实体 |
 | com.tripmate.mapper | 8 个 MyBatis-Plus Mapper |
 
 ### 7.2 尚未完成
 
-- 数据库建表脚本 DDL（schema.sql）尚未纳入版本库，表结构目前只存在于本地数据库中。
-- 测试仍直接连接本地数据库，尚未接入独立测试库或内存库。
 - Vue 3 前端工程。
 - 核心业务 Service（规划会话、草稿、版本管理、行程校验）尚未实现。
 - Spring AI 集成。

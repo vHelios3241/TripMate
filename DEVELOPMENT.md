@@ -12,11 +12,19 @@
 
 ## 2. 首次准备
 
-1. 创建数据库（字符集 utf8mb4）：
+1. 创建数据库并初始化表结构（字符集 utf8mb4）：
 
    ```sql
    CREATE DATABASE tripmate DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
    ```
+
+   然后执行建表脚本：
+
+   ```bash
+   mysql -u root -p tripmate < backend/src/main/resources/db/schema.sql
+   ```
+
+   注意：脚本显式声明 `ENGINE=InnoDB`。本机 MySQL 默认存储引擎若为 MyISAM，外键会被静默忽略。
 
 2. 准备本地配置。复制模板并填入本机账号口令：
 
@@ -74,12 +82,12 @@ cd backend
 mvn test
 ```
 
-当前测试直接连接本地 `tripmate` 库，且会清理 `users` 表数据，**请勿在存有重要数据的库上执行**。测试数据隔离（独立测试库）尚在接入中。
+测试使用 H2 内存库（`test` profile），启动时自动执行 `db/schema.sql`，不会读写本地 `tripmate` 库，因此可以放心反复运行。
 
 ## 6. 常见问题
 
 | 现象 | 排查方向 |
 |---|---|
 | 启动报数据源连接失败 | 检查 MySQL 是否启动、`application-local.yaml` 是否已创建、账号口令是否正确 |
-| 注册接口返回 500 | 检查 `users` 表是否存在（建表脚本待纳入版本库） |
+| 注册接口返回 500 | 检查 `users` 表是否存在，确认已执行 `db/schema.sql` |
 | 受保护接口始终 401 | 检查请求头格式是否为 `Bearer <token>`，以及令牌是否已过期 |
