@@ -3,6 +3,9 @@ package com.tripmate.user.dto;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+
+import java.time.LocalDateTime;
+
 /**
  * 注册响应DTO
  */
@@ -13,5 +16,5 @@ public class RegisterResponse {
 
     private Long id;
     private String username;
-    private String created_at;
+    private LocalDateTime createdAt;
 }

@@ -1,0 +1,25 @@
+spring:
+  application:
+    name: tripmate-backend
+
+  # 默认使用 local profile，数据库账号口令只写在 application-local.yaml（已被 .gitignore 忽略）
+  profiles:
+    active: ${SPRING_PROFILES_ACTIVE:local}
+
+  datasource:
+    url: jdbc:mysql://localhost:3306/tripmate?useUnicode=true&characterEncoding=UTF-8&serverTimezone=Asia/Shanghai
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+server:
+  port: 8080
+
+mybatis-plus:
+  mapper-locations: classpath*:/mapper/**/*.xml
+  type-aliases-package: com.tripmate.**.entity
+  configuration:
+    map-underscore-to-camel-case: true
+
+jwt:
+  # 仅作为本地开发默认值，生产环境必须通过环境变量 JWT_SECRET 覆盖
+  secret: ${JWT_SECRET:tripmate-dev-secret-key-for-hs256-must-be-at-least-32-bytes-long-enough}
+  expiration-hours: 2

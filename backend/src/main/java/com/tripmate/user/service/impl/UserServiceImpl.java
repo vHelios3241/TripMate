@@ -19,7 +19,6 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDateTime;
-import java.time.format.DateTimeFormatter;
 
 @Slf4j
 @Service
@@ -48,7 +47,7 @@ public class UserServiceImpl implements UserService {
         User user = new User();
         user.setUsername(request.getUsername());
         user.setPassword(passwordEncoder.encode(request.getPassword()));
-        user.setCreated_at(LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss")));
+        user.setCreatedAt(LocalDateTime.now());
 
         try {
             userMapper.insert(user);
@@ -57,7 +56,7 @@ public class UserServiceImpl implements UserService {
             throw new BusinessException(ErrorCode.USERNAME_ALREADY_EXISTS);
         }
 
-        return new RegisterResponse(user.getId(), user.getUsername(), user.getCreated_at());
+        return new RegisterResponse(user.getId(), user.getUsername(), user.getCreatedAt());
     }
 
     /**
