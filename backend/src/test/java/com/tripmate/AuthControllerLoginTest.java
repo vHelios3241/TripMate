@@ -90,7 +90,7 @@ class AuthControllerLoginTest {
         String body = mockMvc.perform(post("/api/auth/login")
                         .contentType(org.springframework.http.MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(req)))
-                .andExpect(status().isOk())
+                .andExpect(status().isUnauthorized())
                 .andExpect(jsonPath("$.code", is(401)))
                 .andExpect(jsonPath("$.message", is("用户名或密码错误")))
                 .andReturn().getResponse().getContentAsString();
@@ -110,7 +110,7 @@ class AuthControllerLoginTest {
         String body = mockMvc.perform(post("/api/auth/login")
                         .contentType(org.springframework.http.MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(req)))
-                .andExpect(status().isOk())
+                .andExpect(status().isUnauthorized())
                 .andExpect(jsonPath("$.code", is(401)))
                 .andExpect(jsonPath("$.message", is("用户名或密码错误")))
                 .andReturn().getResponse().getContentAsString();
