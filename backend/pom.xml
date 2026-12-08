@@ -56,6 +56,13 @@
 			<version>3.5.18.1</version>
 		</dependency>
 
+		<!-- 3.5.9 起分页等依赖 JSqlParser 的插件被拆分到独立模块，必须显式引入 -->
+		<dependency>
+			<groupId>com.baomidou</groupId>
+			<artifactId>mybatis-plus-jsqlparser</artifactId>
+			<version>3.5.18.1</version>
+		</dependency>
+
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-starter-validation</artifactId>

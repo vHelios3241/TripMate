@@ -12,8 +12,7 @@ import org.springframework.boot.security.autoconfigure.UserDetailsServiceAutoCon
 @MapperScan("com.tripmate.**.mapper")
 public class TripmateBackendApplication {
 
-	public static void main(String[] args) {
-		SpringApplication.run(TripmateBackendApplication.class, args);
-	}
-
+    public static void main(String[] args) {
+        SpringApplication.run(TripmateBackendApplication.class, args);
+    }
 }
