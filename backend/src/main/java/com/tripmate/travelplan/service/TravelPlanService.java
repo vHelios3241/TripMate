@@ -1,9 +1,8 @@
 package com.tripmate.travelplan.service;
 
+import com.tripmate.common.result.PageResult;
 import com.tripmate.travelplan.dto.CreateTravelPlanRequest;
 import com.tripmate.travelplan.dto.TravelPlanResponse;
-
-import java.util.List;
 
 /**
  * 旅行计划业务接口
@@ -14,12 +13,14 @@ import java.util.List;
 public interface TravelPlanService {
 
     /**
-     * 查询指定用户的全部旅行计划，按创建时间倒序
+     * 分页查询指定用户的旅行计划，按创建时间倒序
      *
      * @param userId 当前登录用户 ID
-     * @return 该用户自己的计划列表，无数据时返回空列表
+     * @param page   页码，从 1 开始
+     * @param size   每页条数
+     * @return 当前页数据及总条数，无数据时 list 为空、total 为 0
      */
-    List<TravelPlanResponse> listByUserId(Long userId);
+    PageResult<TravelPlanResponse> listByUserId(Long userId, int page, int size);
 
     /**
      * 新建旅行计划，归属强制为 userId
